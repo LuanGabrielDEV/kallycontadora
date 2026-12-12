@@ -15,6 +15,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/img/icone.png">
+<script>document.documentElement.classList.add("js")</script>
 <link rel="preload" href="/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -112,7 +113,6 @@ footer .cta{margin-top:18px}
 footer .links{display:flex;justify-content:center;gap:10px;margin-top:12px}
 footer .links a{padding:10px 16px;border-radius:12px;border:1px solid rgba(255,255,255,.18);font-size:14px;font-weight:600}
 footer .legal{margin-top:24px;font-size:13px;color:rgba(255,255,255,.6);line-height:1.6}
-footer .credito{display:inline-block;margin-top:14px;font-size:12px;color:rgba(255,255,255,.45)}
 
 .barra{position:fixed;left:0;right:0;bottom:0;z-index:5;background:rgba(244,246,250,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--linha);padding:12px 16px calc(12px + env(safe-area-inset-bottom));transform:translateY(110%);transition:transform .3s ease}
 .barra.visivel{transform:none}
@@ -121,6 +121,54 @@ footer .credito{display:inline-block;margin-top:14px;font-size:12px;color:rgba(2
 .barra b{display:block;color:var(--marinho);font-size:14px}
 .barra a{background:var(--marinho);color:#fff;font-weight:700;font-size:15px;padding:13px 18px;border-radius:12px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+/* ===== Animações ===== */
+@property --volta{syntax:"<percentage>";inherits:false;initial-value:100%}
+@keyframes subir{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes surgir-foto{from{opacity:0;transform:scale(.86)}to{opacity:1;transform:none}}
+@keyframes desenhar-anel{from{--volta:0%}to{--volta:100%}}
+@keyframes flutuar{0%,100%{transform:translate(0,0) rotate(0)}50%{transform:translate(-12px,10px) rotate(8deg)}}
+@keyframes brilho{0%,72%{transform:translateX(-120%) skewX(-20deg)}100%{transform:translateX(320%) skewX(-20deg)}}
+@keyframes pulsar{0%{box-shadow:0 0 0 0 rgba(201,165,90,.55)}70%{box-shadow:0 0 0 14px rgba(201,165,90,0)}100%{box-shadow:0 0 0 0 rgba(201,165,90,0)}}
+@keyframes virar{from{opacity:0;transform:perspective(400px) rotateX(-70deg)}to{opacity:1;transform:none}}
+
+.foto{background:conic-gradient(var(--ouro) var(--volta),rgba(201,165,90,.15) 0)}
+.topo::before{animation:flutuar 14s ease-in-out infinite}
+.topo::after{animation:flutuar 18s ease-in-out -6s infinite reverse}
+
+.topo .cta{position:relative;overflow:hidden;isolation:isolate}
+.topo .cta::after{content:"";position:absolute;inset:0 auto 0 0;width:40%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);z-index:-1;animation:brilho 4.5s ease-in-out 2.2s infinite}
+
+html.js .foto{animation:surgir-foto .7s cubic-bezier(.2,.8,.2,1) both,desenhar-anel 1.1s cubic-bezier(.6,0,.2,1) .25s both}
+html.js .topo>:not(.foto){animation:subir .7s cubic-bezier(.2,.8,.2,1) both}
+html.js .topo>h1{animation-delay:.35s}
+html.js .topo>.papel-prof{animation-delay:.45s}
+html.js .topo>.formacao{animation-delay:.52s}
+html.js .topo>.foco{animation-delay:.62s}
+html.js .topo>.brasil{animation-delay:.72s}
+html.js .topo>.cta{animation:subir .7s cubic-bezier(.2,.8,.2,1) .82s both,pulsar 1.6s ease-out 1.7s 2}
+html.js .topo>.atalhos{animation-delay:.92s}
+
+html.js .revelar{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1);transition-delay:var(--atraso,0s)}
+html.js .revelar.visivel{opacity:1;transform:none}
+html.js .prazo .dia{opacity:0}
+html.js .prazo.visivel .dia{animation:virar .6s cubic-bezier(.2,.8,.2,1) calc(var(--atraso,0s) + .2s) both}
+
+.resposta li{animation:subir .45s cubic-bezier(.2,.8,.2,1) both}
+.resposta li:nth-child(2){animation-delay:.06s}
+.resposta li:nth-child(3){animation-delay:.12s}
+.resposta li:nth-child(4){animation-delay:.18s}
+.casos button{transition:border-color .2s,background .25s,color .2s,transform .15s}
+.casos button:active{transform:scale(.97)}
+.casos button:hover{border-color:var(--ouro)}
+.passo,.prazo{transition:transform .25s ease,box-shadow .25s ease}
+.passo:hover,.prazo:hover{transform:translateY(-2px);box-shadow:0 10px 24px -14px rgba(20,33,59,.35)}
+
+@media (prefers-reduced-motion:reduce){
+  html.js .foto,html.js .topo>*,.topo::before,.topo::after,.topo .cta::after,.resposta li,html.js .prazo.visivel .dia{animation:none!important}
+  html.js .revelar,html.js .prazo .dia{opacity:1!important;transform:none!important}
+  .foto{--volta:100%}
+}
+
 </style>
 </head>
 <body>
@@ -203,7 +251,6 @@ footer .credito{display:inline-block;margin-top:14px;font-size:12px;color:rgba(2
   <a class="cta" data-wa="Olá, Kallyandra! Vim pelo seu Instagram e gostaria de conversar sobre a minha contabilidade." href="#">Falar no WhatsApp</a>
   <div class="links"><a href="https://instagram.com/kmoraiscontabilidade" target="_blank" rel="noopener">Instagram</a><a data-wa="Olá, Kallyandra!" href="#">(81) 98434-9193</a></div>
   <p class="legal">Kallyandra Morais, contadora<br>CRC-PE</p>
-  <a class="credito" href="https://portfolio-lg-sooty.vercel.app/" target="_blank" rel="noopener">Site por Luan Gabriel</a>
 </footer>
 
 </div>
@@ -255,15 +302,48 @@ if (dias(das) < 0) das = Date.UTC(partes[0], partes[1], 20);
 const dDas = new Date(das);
 document.getElementById('das-mes').textContent = MESES[dDas.getUTCMonth()];
 const nDas = dias(das), elDas = document.getElementById('das-faltam');
-elDas.textContent = texto(nDas); elDas.classList.toggle('perto', nDas <= 5);
+elDas.textContent = texto(nDas); elDas.dataset.final = texto(nDas); if (nDas > 1) { elDas.dataset.n = nDas; elDas.dataset.prefixo = 'Faltam '; elDas.textContent = 'Faltam 0 dias'; } elDas.classList.toggle('perto', nDas <= 5);
 let dasn = Date.UTC(partes[0], 4, 31);
 if (dias(dasn) < 0) dasn = Date.UTC(partes[0] + 1, 4, 31);
 const nDasn = dias(dasn), elDasn = document.getElementById('dasn-faltam');
-elDasn.textContent = texto(nDasn); elDasn.classList.toggle('perto', nDasn <= 15);
+elDasn.textContent = texto(nDasn); elDasn.dataset.final = texto(nDasn); if (nDasn > 1) { elDasn.dataset.n = nDasn; elDasn.dataset.prefixo = 'Faltam '; elDasn.textContent = 'Faltam 0 dias'; } elDasn.classList.toggle('perto', nDasn <= 15);
 
 // Barra fixa aparece depois do topo
 const barra = document.getElementById('barra');
 new IntersectionObserver(([e]) => barra.classList.toggle('visivel', !e.isIntersecting)).observe(document.querySelector('.topo .cta'));
+
+// Revelar ao rolar, em sequência
+const reduzido = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const grupos = [
+  ['main h2, main .sub', 0],
+  ['.casos button', .06], ['.resposta', 0],
+  ['.prazo', .12], ['.aviso', 0],
+  ['.sobre', 0], ['.credenciais span', .08],
+  ['.passo', .12],
+  ['footer > *', .08]
+];
+grupos.forEach(([sel, passo]) => document.querySelectorAll(sel).forEach((el, i) => {
+  el.classList.add('revelar');
+  if (passo) el.style.setProperty('--atraso', (i * passo) + 's');
+}));
+const contar = el => {
+  const fim = parseInt(el.dataset.n, 10), prefixo = el.dataset.prefixo || '';
+  if (reduzido || !fim || fim > 400) { el.textContent = el.dataset.final; return; }
+  const t0 = performance.now(), dur = 900;
+  const passo = t => {
+    const p = Math.min(1, (t - t0) / dur), v = Math.round(fim * (1 - Math.pow(1 - p, 3)));
+    el.textContent = p < 1 ? `${prefixo}${v} dias` : el.dataset.final;
+    if (p < 1) requestAnimationFrame(passo);
+  };
+  requestAnimationFrame(passo);
+};
+const obs = new IntersectionObserver(entradas => entradas.forEach(e => {
+  if (!e.isIntersecting) return;
+  e.target.classList.add('visivel');
+  e.target.querySelectorAll('[data-n]').forEach(contar);
+  obs.unobserve(e.target);
+}), { threshold: .15, rootMargin: '0px 0px -40px 0px' });
+document.querySelectorAll('.revelar').forEach(el => obs.observe(el));
 </script>
 </body>
 </html>
